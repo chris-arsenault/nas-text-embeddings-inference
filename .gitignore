@@ -1,2 +1,8 @@
 .env
 *.local
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
