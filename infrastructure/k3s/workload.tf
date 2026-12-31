@@ -153,11 +153,11 @@ resource "kubernetes_deployment_v1" "tei" {
           resources {
             requests = {
               cpu    = "500m"
-              memory = "1Gi"
+              memory = "2Gi"
             }
             limits = {
               cpu    = "8"
-              memory = "4Gi"
+              memory = "12Gi"
             }
           }
         }
