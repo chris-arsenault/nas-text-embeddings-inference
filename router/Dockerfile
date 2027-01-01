@@ -8,7 +8,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
     && chmod 0755 /usr/local/bin/aws_signing_helper
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-cache
-COPY credentials start service.py ./
+COPY service.py ./
+COPY --chmod=0755 credentials start ./
 ENV AWS_EC2_METADATA_DISABLED=true AWS_IGNORE_CONFIGURED_ENDPOINT_URLS=true PYTHONDONTWRITEBYTECODE=1
 EXPOSE 5361
 ENTRYPOINT ["/app/start"]
