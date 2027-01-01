@@ -1,0 +1,22 @@
+#!/bin/bash
+set -eu
+umask 077
+chmod 700 /identity
+export AWS_PROFILE=embedding-router AWS_CONFIG_FILE=/identity/aws-config
+cat > "$AWS_CONFIG_FILE" <<CONFIG
+[profile machine-entry]
+credential_process = /app/credentials
+
+[profile embedding-router]
+source_profile = machine-entry
+role_arn = ${AWS_RA_ROUTER_ROLE_ARN:?}
+role_session_name = nas-embedding-router
+region = us-east-1
+CONFIG
+# Enrollment outages must not take down the two local models.
+(
+  while true; do
+    if /app/credentials renew; then sleep 86400; else sleep 300; fi
+  done
+) &
+exec /app/.venv/bin/uvicorn service:app --host 0.0.0.0 --port 5361 --no-access-log --no-proxy-headers --limit-concurrency 128

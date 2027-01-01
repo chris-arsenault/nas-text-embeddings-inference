@@ -1,24 +1,12 @@
 # nas-text-embeddings-inference
 
-Komodo-managed text embeddings inference stack for Ahara services running on
-TrueNAS.
+This repo owns the single NAS K3s deployment in infrastructure/k3s and the
+embedding router in router/. Keep the LAN endpoint on port 5361 and use the
+upstream TEI and llama.cpp images for local inference.
 
-## Scope
-
-- This repo owns the TrueNAS Docker Compose configuration for Hugging Face Text Embeddings Inference.
-- Do not add project-owned wrapper images unless the upstream image cannot be configured safely.
-- Runtime deployment uses Ahara's shared TrueNAS/Komodo workflow with `truenas_images: false`.
-- Secrets are referenced by SSM path in `secret-paths.yml`; never commit secret values.
-- Run `make ci` before handoff after changing files.
-
-## Stack
-
-- Hugging Face Text Embeddings Inference CPU image.
-- Model: `nomic-ai/nomic-embed-text-v1.5`.
-- HTTP endpoint on port `5361`.
-
-## Platform Boundaries
-
-- Keep Komodo Compose/configuration in this repo.
-- Keep AWS reverse proxy routes, DNS, SSM parameters, and database registration in `ahara-infra`.
-- Keep shared workflow and deployment guidance in `ahara`.
+- Preserve unprefixed Nomic requests and the native TEI routes. Never fall
+  back across models or send local traffic to a hosted model.
+- Keep IAM and SSM discovery parameters in ahara-infra and the workload
+  enrollment declaration in ahara-trust. Only the router mounts /identity.
+  Keep secrets, input text and vectors out of logs and source control.
+- Keep shared build and deployment tooling in ahara. Run make ci before handoff.

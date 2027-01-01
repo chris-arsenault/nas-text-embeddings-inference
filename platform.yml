@@ -3,3 +3,5 @@ prefix: nas-text-embeddings-inference
 stack:
   - vendor
 nas_k3s: true
+images:
+  - router

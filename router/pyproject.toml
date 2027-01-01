@@ -1,0 +1,17 @@
+[project]
+name = "nas-embedding-router"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+  "boto3>=1.45,<2",
+  "fastapi>=0.115,<1",
+  "httpx>=0.28,<1",
+  "prometheus-client>=0.22,<1",
+  "uvicorn>=0.35,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[tool.ruff]
+line-length = 100

@@ -15,7 +15,6 @@ variable "k3s_token" {
 }
 
 variable "image_tag" {
-  description = "Unused for vendor image; accepted by the shared deploy-k3s action."
+  description = "Router image commit published by the shared workflow."
   type        = string
-  default     = "latest"
 }
